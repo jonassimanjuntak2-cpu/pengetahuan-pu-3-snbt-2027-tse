@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #050914;
+    color: #e8eef8;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050914;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 85% 5%, rgba(139, 92, 246, 0.1), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(30, 58, 138, 0.12), transparent 65%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle academic grid overlay for hero canvas */
+.academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Mechanical Neon Wave Outline for Question Text Boxes */
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes wave-travel {
+  0% {
+    --wave-angle: 0deg;
+  }
+  100% {
+    --wave-angle: 360deg;
+  }
+}
+
+@keyframes wave-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes wave-pulse-opacity {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+.question-wave-frame {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.75px;
+  background:
+    conic-gradient(
+      from var(--wave-angle),
+      #06b6d4 0deg,
+      #3b82f6 52deg,
+      #7c3aed 112deg,
+      #d946ef 162deg,
+      rgba(30, 41, 59, 0.55) 215deg,
+      rgba(30, 41, 59, 0.45) 265deg,
+      #22d3ee 318deg,
+      #06b6d4 360deg
+    );
+  animation: wave-travel 8s linear infinite;
+  box-shadow:
+    0 12px 30px -18px rgba(2, 6, 23, 0.9),
+    0 0 20px -10px rgba(34, 211, 238, 0.34),
+    0 0 24px -12px rgba(168, 85, 247, 0.28);
+}
+
+.question-wave-frame.is-answered {
+  background:
+    conic-gradient(
+      from var(--wave-angle),
+      #22d3ee 0deg,
+      #34d399 75deg,
+      #3b82f6 145deg,
+      #8b5cf6 215deg,
+      rgba(30, 41, 59, 0.55) 275deg,
+      #22d3ee 360deg
+    );
+  box-shadow:
+    0 12px 30px -18px rgba(2, 6, 23, 0.9),
+    0 0 22px -10px rgba(52, 211, 153, 0.34),
+    0 0 22px -12px rgba(56, 189, 248, 0.28);
+}
+
+.question-wave-inner {
+  border-radius: calc(1rem - 1.75px);
+  background: linear-gradient(180deg, rgba(11, 18, 36, 0.98) 0%, rgba(8, 13, 27, 0.99) 100%);
+}
+
+/* Fallback wave animation for browsers without @property support */
+@supports not (background: conic-gradient(from var(--wave-angle), red, blue)) {
+  .question-wave-frame {
+    background: linear-gradient(120deg, #06b6d4, #3b82f6, #8b5cf6, #d946ef, #22d3ee);
+    background-size: 300% 300%;
+    animation: wave-shimmer 6s ease infinite;
+  }
+}
+
+/* Gentle cover entrance and floating network nodes */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes node-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+.animate-node-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-breathe 4.2s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 14, 28, 0.65);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.65);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-wave-frame,
+  .animate-float-slow,
+  .animate-node-breathe,
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2 {
+    animation: none !important;
+  }
+}
